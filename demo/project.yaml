@@ -1,0 +1,156 @@
+# Small self-contained demo for dgus-studio.
+# Open with: cargo run -- --project demo/project.yaml
+project:
+  name: studio-demo
+  version: 1
+  screen:
+    width: 480
+    height: 320
+  direction: 0
+  background_icl: 32
+  notice_page: false
+settings:
+  baud: 115200
+fonts:
+- id: 30
+  file: assets/font30.bin
+  width: 14
+  height: 16
+languages:
+  default: en
+  vp_base: 24576
+  vp_words: 20
+  table:
+    en:
+      hello: dgus-studio demo
+      subtitle: click a widget, drag it on the page
+      second: second page
+      back: back
+    ru:
+      hello: демо dgus-studio
+      subtitle: выберите виджет и перетащите его
+      second: вторая страница
+      back: назад
+variables:
+  25600: 1234
+libraries:
+  background:
+    0: assets/page0.png
+    1: assets/page1.png
+pages:
+- id: 0
+  image: assets/page0.png
+  touch:
+  - type: key
+    area:
+    - 40
+    - 220
+    - 220
+    - 280
+    page: 1
+  display:
+  - type: text
+    lang: hello
+    x: 40
+    y: 38
+    color: '#ffffff'
+    size: 14
+    size_y: 16
+    lib: 30
+    encode: 0
+    box:
+    - 40
+    - 36
+    - 440
+    - 58
+    length: 20
+    spacing: true
+  - type: data
+    vp: 25600
+    x: 380
+    y: 40
+    color: '#ffffff'
+    size: 24
+    digits: 4
+  - type: bar
+    vp: 25600
+    box:
+    - 40
+    - 120
+    - 440
+    - 160
+    fg: '#3ba7ff'
+    bg: '#1c2038'
+    border: '#5a6a9a'
+    min: 0
+    max: 10000
+  - type: text
+    lang: subtitle
+    x: 40
+    y: 186
+    color: '#9fb4d8'
+    size: 14
+    size_y: 16
+    lib: 30
+    encode: 0
+    box:
+    - 40
+    - 184
+    - 440
+    - 208
+    length: 20
+    spacing: true
+- id: 1
+  image: assets/page1.png
+  touch:
+  - type: key
+    area:
+    - 40
+    - 240
+    - 200
+    - 300
+    page: 0
+  display:
+  - type: text
+    lang: second
+    x: 40
+    y: 38
+    color: '#ffffff'
+    size: 14
+    size_y: 16
+    lib: 30
+    encode: 0
+    box:
+    - 40
+    - 36
+    - 440
+    - 58
+    length: 20
+    spacing: true
+  - type: text
+    lang: back
+    x: 40
+    y: 250
+    color: '#ffffff'
+    size: 14
+    size_y: 16
+    lib: 30
+    encode: 0
+    box:
+    - 40
+    - 240
+    - 200
+    - 300
+    length: 20
+    spacing: true
+  - type: data
+    vp: 25600
+    x: 330
+    y: 250
+    color: '#ffffff'
+    size: 24
+    digits: 4
+# Unknown sections and keys must survive editing and saving.
+custom_notes:
+  owner: studio-demo
+  keep: true

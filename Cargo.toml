@@ -1,0 +1,14 @@
+[package]
+name = "dgus-studio"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+description = "Visual editor for DWIN DGUS II project files"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+dwin = { git = "https://github.com/softovick/dwin-rust", tag = "v0.1.0", features = ["std", "serial", "adv", "demo"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+serde_yaml = "0.9"
